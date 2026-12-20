@@ -41,7 +41,7 @@ Enable profiling with block and mutex profiling enabled with a fraction of 20%:
 ./grafana server -profile -profile-addr=0.0.0.0 -profile-port=8080 -profile-block-rate=5 -profile-mutex-rate=5
 ```
 
-Note that `pprof` debugging endpoints are served on a different port than the Grafana HTTP server. Check what debugging endpoints are available by browsing `http://<profile-addr><profile-port>/debug/pprof`.
+Note that `pprof` debugging endpoints are served on a different port than the Grafana HTTP server. Check what debugging endpoints are available by browsing `http://<profile-addr>:<profile-port>/debug/pprof`.
 
 There are some additional [godeltaprof](https://github.com/grafana/pyroscope-go/tree/main/godeltaprof) endpoints available which are more suitable in a continuous profiling scenario. These endpoints are `/debug/pprof/delta_heap`, `/debug/pprof/delta_block`, `/debug/pprof/delta_mutex`.
 
@@ -95,7 +95,7 @@ The `grafana-server` can be started with the arguments `-tracing` to enable trac
 ./grafana server -tracing -tracing-file=/tmp/trace.out
 ```
 
-You can configure or override profiling settings using environment variables:
+You can configure or override tracing settings using environment variables:
 
 ```bash
 export GF_DIAGNOSTICS_TRACING_ENABLED=true
